@@ -29,8 +29,16 @@ const title = $('.hero-title');
 title.innerHTML = title.textContent.trim().split(' ')
   .map((w) => `<span class="word">${w}</span>`).join(' ');
 
+// A transform on .menu/.search would trap their full-screen (position: fixed) overlays on phones.
+function clearIntroTransforms() {
+  $('.menu').style.transform = '';
+  $('.search').style.transform = '';
+}
+const phone = matchMedia('(max-width: 767px)');
+function lockScroll(on) { document.documentElement.classList.toggle('no-scroll', on); }
+
 if (motion) {
-  A.createTimeline({ defaults: { ease: 'outExpo' } })
+  A.createTimeline({ defaults: { ease: 'outExpo' }, onComplete: clearIntroTransforms })
     .add('.hero-bg', { scale: [1.15, 1], duration: 2200, ease: 'outCubic' }, 0)
     .add('.menu', { opacity: [0, 1], y: [-24, 0], duration: 900 }, 300)
     .add('.hero-title', { opacity: [0, 1], duration: 10 }, 400)
@@ -121,6 +129,25 @@ addEventListener('scroll', () => {
   if (scrollY < 500 && activeLink && !nav.matches(':hover')) setActive(null);
 }, { passive: true });
 
+/* ---------------- Phone menu (burger + full-screen overlay) ---------------- */
+const burger = $('.burger');
+function toggleMenu(open) {
+  clearIntroTransforms();
+  nav.classList.toggle('is-open', open);
+  burger.setAttribute('aria-expanded', String(open));
+  lockScroll(open);
+  if (open && motion) {
+    A.animate(nav, { opacity: [0, 1], duration: 300, ease: 'outQuad' });
+    A.animate([$('.nav-close'), ...links], { opacity: [0, 1], y: [24, 0], duration: 500, delay: A.stagger(60, { start: 80 }), ease: 'outExpo' });
+  }
+  if (open) $('.nav-close').focus();
+}
+burger.addEventListener('click', () => toggleMenu(true));
+$('.nav-close').addEventListener('click', () => { toggleMenu(false); burger.focus(); });
+links.forEach((l) => l.addEventListener('click', () => { if (nav.classList.contains('is-open')) toggleMenu(false); }));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) toggleMenu(false); });
+phone.addEventListener('change', () => { if (!phone.matches && nav.classList.contains('is-open')) toggleMenu(false); });
+
 /* ---------------- Search: dropdowns ---------------- */
 const search = $('.search');
 const fields = $$('.search-field', search);
@@ -132,8 +159,9 @@ function closePanels() {
   const field = $(`[data-panel="${openName}"]`, search);
   field.setAttribute('aria-expanded', 'false');
   openName = null;
+  lockScroll(false);
   tween(body, {
-    opacity: [1, 0], y: [0, -8], duration: 180, ease: 'inQuad',
+    opacity: [1, 0], y: phone.matches ? [0, 30] : [0, -8], duration: 180, ease: 'inQuad',
     onComplete: () => { if (field.getAttribute('aria-expanded') === 'false') body.hidden = true; },
   });
 }
@@ -144,8 +172,11 @@ function openPanel(name) {
   body.hidden = false;
   openName = name;
   if (name === 'date') renderCalendar();
+  if (phone.matches) { clearIntroTransforms(); lockScroll(true); }
   if (motion) {
-    A.animate(body, { opacity: [0, 1], y: [-12, 0], scale: [0.96, 1], duration: 420, ease: 'outBack(1.6)' });
+    A.animate(body, phone.matches
+      ? { opacity: [0, 1], y: [40, 0], scale: 1, duration: 450, ease: 'outExpo' }
+      : { opacity: [0, 1], y: [-12, 0], scale: [0.96, 1], duration: 420, ease: 'outBack(1.6)' });
     A.animate($$('li, .cal-days button, .guest-row', body), {
       opacity: [0, 1], y: [6, 0], duration: 350, delay: A.stagger(18, { start: 60 }), ease: 'outQuad',
     });
@@ -159,6 +190,7 @@ fields.forEach((f) => f.addEventListener('click', (e) => {
   openName === name ? closePanels() : openPanel(name);
 }));
 $$('.panel', search).forEach((p) => p.addEventListener('click', (e) => e.stopPropagation()));
+$$('.panel-close', search).forEach((b) => b.addEventListener('click', closePanels));
 document.addEventListener('click', closePanels);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanels(); });
 
@@ -257,7 +289,7 @@ search.addEventListener('submit', (e) => {
   $('#trip').scrollIntoView({ behavior: 'smooth', block: 'center' });
   const track = $('.trip-track');
   setTimeout(() => {
-    track.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+    track.scrollTo({ left: card.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: 'smooth' });
     $$('.card').forEach((c) => c.classList.toggle('is-match', c === card));
     if (motion) A.animate(card, { scale: [1, 1.03, 1], duration: 900, ease: 'inOutQuad', delay: 500 });
   }, 700);

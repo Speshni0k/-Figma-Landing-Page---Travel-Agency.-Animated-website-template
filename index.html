@@ -14,36 +14,39 @@
 
 <header class="menu" data-anim="menu">
   <a href="#" class="logo">Turistoe</a>
-  <nav class="nav" aria-label="Main">
+  <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <button type="button" class="nav-close round-close" aria-label="Close menu"></button>
     <span class="nav-pill" aria-hidden="true"></span>
-    <a href="#about" style="width:100px">About</a>
-    <a href="#trip" style="width:86px">Trip</a>
-    <a href="#memories" style="width:90px">Blog</a>
-    <a href="#reviews" style="width:115px">Reviews</a>
+    <a href="#about">About</a>
+    <a href="#trip">Trip</a>
+    <a href="#memories">Blog</a>
+    <a href="#reviews">Reviews</a>
   </nav>
 </header>
 
 <main>
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-clip" aria-hidden="true"><div class="hero-bg"></div></div>
     <h1 class="hero-title">Explore Our Delightful World</h1>
 
     <form class="search" autocomplete="off" data-anim="search">
-      <button type="button" class="search-field" data-panel="location" style="left:27px" aria-expanded="false">
+      <button type="button" class="search-field f-location" data-panel="location" aria-expanded="false">
         <span class="search-label" data-default="Location">Location</span><img src="assets/icons/chevron.svg" alt="" width="12" height="7">
       </button>
-      <button type="button" class="search-field" data-panel="date" style="left:206px" aria-expanded="false">
+      <button type="button" class="search-field f-date" data-panel="date" aria-expanded="false">
         <span class="search-label" data-default="Date">Date</span><img src="assets/icons/chevron.svg" alt="" width="12" height="7">
       </button>
-      <button type="button" class="search-field" data-panel="guest" style="left:342px" aria-expanded="false">
+      <button type="button" class="search-field f-guest" data-panel="guest" aria-expanded="false">
         <span class="search-label" data-default="Guest">Guest</span><img src="assets/icons/chevron.svg" alt="" width="12" height="7">
       </button>
-      <span class="search-divider" style="left:169px"></span>
-      <span class="search-divider" style="left:308px"></span>
-      <button type="submit" class="search-btn" aria-label="Search"><img src="assets/icons/search.svg" alt="" width="24" height="24"></button>
+      <span class="search-divider d-1"></span>
+      <span class="search-divider d-2"></span>
+      <button type="submit" class="search-btn" aria-label="Search"><img src="assets/icons/search.svg" alt="" width="24" height="24"><span class="search-text">Search</span></button>
 
       <div class="panel panel-location" data-panel-body="location" hidden>
+        <div class="panel-head"><span>Location</span><button type="button" class="panel-close" aria-label="Close"></button></div>
         <ul role="listbox" aria-label="Location">
           <li role="option" tabindex="0">Canada</li>
           <li role="option" tabindex="0">Italy</li>
@@ -55,6 +58,7 @@
       </div>
 
       <div class="panel panel-date" data-panel-body="date" hidden>
+        <div class="panel-head"><span>Date</span><button type="button" class="panel-close" aria-label="Close"></button></div>
         <div class="cal-head">
           <span class="cal-month"></span>
           <div class="cal-nav">
@@ -68,6 +72,7 @@
       </div>
 
       <div class="panel panel-guest" data-panel-body="guest" hidden>
+        <div class="panel-head"><span>Guest</span><button type="button" class="panel-close" aria-label="Close"></button></div>
         <div class="guest-row" data-guest="adults">
           <div><span class="guest-name">Adults</span><span class="guest-hint">after 12 years old</span></div>
           <div class="counter">

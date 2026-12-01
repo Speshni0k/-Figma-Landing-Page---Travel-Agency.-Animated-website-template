@@ -26,7 +26,11 @@ I did not create the design. My part was the markup: turning the Figma layout in
 - [Inter](https://fonts.google.com/specimen/Inter) from Google Fonts.
 - Animations respect the system "reduce motion" setting.
 
-The layout is the **desktop version (1600px frame)**. It is not adapted for mobile yet.
+## Responsive
+
+- **Desktop (1240px and wider):** the Figma desktop frame (1600px).
+- **Tablet (768–1239px):** the desktop hero and search bar; the sections below stack into one centred column. The Figma file has no tablet frame, so this layout is my own adaptation.
+- **Phone (up to 767px):** the Figma mobile frame (393px): burger menu, a vertical search card, and full-screen Location / Date / Guest pages with a close button.
 
 ## Run it
 
