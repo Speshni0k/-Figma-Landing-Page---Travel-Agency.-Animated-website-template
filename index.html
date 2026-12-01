@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turistoe — Travel Agency</title>
+  <meta name="description" content="Turistoe travel agency landing page, coded from a Figma template.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="menu" data-anim="menu">
+  <a href="#" class="logo">Turistoe</a>
+  <nav class="nav" aria-label="Main">
+    <span class="nav-pill" aria-hidden="true"></span>
+    <a href="#about" style="width:100px">About</a>
+    <a href="#trip" style="width:86px">Trip</a>
+    <a href="#memories" style="width:90px">Blog</a>
+    <a href="#reviews" style="width:115px">Reviews</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <h1 class="hero-title">Explore Our Delightful World</h1>
+
+    <form class="search" autocomplete="off" data-anim="search">
+      <button type="button" class="search-field" data-panel="location" style="left:27px" aria-expanded="false">
+        <span class="search-label" data-default="Location">Location</span><img src="assets/icons/chevron.svg" alt="" width="12" height="7">
+      </button>
+      <button type="button" class="search-field" data-panel="date" style="left:206px" aria-expanded="false">
+        <span class="search-label" data-default="Date">Date</span><img src="assets/icons/chevron.svg" alt="" width="12" height="7">
+      </button>
+      <button type="button" class="search-field" data-panel="guest" style="left:342px" aria-expanded="false">
+        <span class="search-label" data-default="Guest">Guest</span><img src="assets/icons/chevron.svg" alt="" width="12" height="7">
+      </button>
+      <span class="search-divider" style="left:169px"></span>
+      <span class="search-divider" style="left:308px"></span>
+      <button type="submit" class="search-btn" aria-label="Search"><img src="assets/icons/search.svg" alt="" width="24" height="24"></button>
+
+      <div class="panel panel-location" data-panel-body="location" hidden>
+        <ul role="listbox" aria-label="Location">
+          <li role="option" tabindex="0">Canada</li>
+          <li role="option" tabindex="0">Italy</li>
+          <li role="option" tabindex="0">China</li>
+          <li role="option" tabindex="0">Africa</li>
+          <li role="option" tabindex="0">Peru</li>
+          <li role="option" tabindex="0">Indonesia</li>
+        </ul>
+      </div>
+
+      <div class="panel panel-date" data-panel-body="date" hidden>
+        <div class="cal-head">
+          <span class="cal-month"></span>
+          <div class="cal-nav">
+            <button type="button" class="cal-prev" aria-label="Previous month"><img src="assets/icons/cal-arrow.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="cal-next" aria-label="Next month"><img src="assets/icons/cal-arrow.svg" alt="" width="16" height="16"></button>
+          </div>
+        </div>
+        <img class="cal-line" src="assets/icons/cal-line.svg" alt="" width="251" height="1">
+        <div class="cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="cal-days"></div>
+      </div>
+
+      <div class="panel panel-guest" data-panel-body="guest" hidden>
+        <div class="guest-row" data-guest="adults">
+          <div><span class="guest-name">Adults</span><span class="guest-hint">after 12 years old</span></div>
+          <div class="counter">
+            <button type="button" class="minus" aria-label="Remove adult"><span></span></button>
+            <output>1</output>
+            <button type="button" class="plus" aria-label="Add adult"><img src="assets/icons/plus.svg" alt="" width="14" height="14"></button>
+          </div>
+        </div>
+        <div class="guest-row" data-guest="children">
+          <div><span class="guest-name">Children</span><span class="guest-hint">up to 12 years old</span></div>
+          <div class="counter">
+            <button type="button" class="minus" aria-label="Remove child"><span></span></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="Add child"><img src="assets/icons/plus.svg" alt="" width="14" height="14"></button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- About -->
+  <section class="about container" id="about">
+    <div class="about-text">
+      <h2 data-reveal>Best Way to Travel</h2>
+      <div class="about-copy" data-reveal>
+        <p>We are a travel agency that specializes in creating customized travel experiences for our clients. We believe that travel is a journey, not just a destination. We want to help our clients create memories that will last a lifetime.</p>
+        <p>We have a team of experienced travel professionals who are passionate about helping our clients explore the world. We have a deep understanding of different cultures and destinations, and we can help you plan the perfect trip for your needs and interests.</p>
+      </div>
+      <div class="stats" data-reveal>
+        <p><span data-count="1000">1000</span>+<br>Clients</p>
+        <p><span data-count="500">500</span>+<br>Trips</p>
+      </div>
+      <a href="#contact" class="btn btn-blue" data-reveal>Contact Us</a>
+    </div>
+    <div class="frame video" data-reveal>
+      <div class="frame-pic">
+        <img src="assets/img/video.jpg" alt="Boat on a river between palm trees">
+        <img class="play" src="assets/icons/play.svg" alt="" width="48" height="48">
+      </div>
+    </div>
+  </section>
+
+  <!-- Trips -->
+  <section class="trip" id="trip">
+    <div class="trip-text">
+      <h2 data-reveal>Ultimate Travel Experience</h2>
+      <p data-reveal>We offer a wide range of services, including flight booking, hotel booking, car rental, visa assistance, insurance, and tours and activities. We work with leading global service providers to ensure you have the best possible travel experience. We also offer customized solutions for our clients that can be adapted to their specific needs and budget.</p>
+    </div>
+    <div class="trip-track" tabindex="0" aria-label="Trips, scroll sideways">
+      <article class="frame card" data-country="Canada">
+        <div class="frame-pic"><img src="assets/img/trip-canada.jpg" alt="" draggable="false"></div>
+        <p class="card-place"><img src="assets/icons/pin.svg" alt="" width="16" height="20">Canada</p>
+        <div class="card-order"><span class="card-days">10 days trip</span><h3>Banff National Park</h3><a href="#contact" class="btn btn-white">Book Now</a></div>
+        <p class="card-price">$ 3000</p>
+      </article>
+      <article class="frame card" data-country="China">
+        <div class="frame-pic"><img src="assets/img/trip-china.jpg" alt="" draggable="false"></div>
+        <p class="card-place"><img src="assets/icons/pin.svg" alt="" width="16" height="20">China</p>
+        <div class="card-order"><span class="card-days">11 days trip</span><h3>Great Wall<br>of China</h3><a href="#contact" class="btn btn-white">Book Now</a></div>
+        <p class="card-price">$ 2500</p>
+      </article>
+      <article class="frame card" data-country="Italy">
+        <div class="frame-pic"><img src="assets/img/trip-italy.jpg" alt="" draggable="false"></div>
+        <p class="card-place"><img src="assets/icons/pin.svg" alt="" width="16" height="20">Italy</p>
+        <div class="card-order"><span class="card-days">10 days trip</span><h3>Rome</h3><a href="#contact" class="btn btn-white">Book Now</a></div>
+        <p class="card-price">$ 3000</p>
+      </article>
+      <article class="frame card" data-country="Africa">
+        <div class="frame-pic"><img src="assets/img/trip-africa.jpg" alt="" draggable="false"></div>
+        <p class="card-place"><img src="assets/icons/pin.svg" alt="" width="16" height="20">Africa</p>
+        <div class="card-order"><span class="card-days">15 days trip</span><h3>Culture of Kenya</h3><a href="#contact" class="btn btn-white">Book Now</a></div>
+        <p class="card-price">$ 8000</p>
+      </article>
+      <article class="frame card" data-country="Indonesia">
+        <div class="frame-pic"><img src="assets/img/trip-indonesia.jpg" alt="" draggable="false"></div>
+        <p class="card-place"><img src="assets/icons/pin.svg" alt="" width="16" height="20">Indonesia</p>
+        <div class="card-order"><span class="card-days">9 days trip</span><h3>Bali Province</h3><a href="#contact" class="btn btn-white">Book Now</a></div>
+        <p class="card-price">$ 2700</p>
+      </article>
+      <article class="frame card" data-country="Peru">
+        <div class="frame-pic"><img src="assets/img/trip-peru.jpg" alt="" draggable="false"></div>
+        <p class="card-place"><img src="assets/icons/pin.svg" alt="" width="16" height="20">Peru</p>
+        <div class="card-order"><span class="card-days">11 days trip</span><h3>Machu Picchu</h3><a href="#contact" class="btn btn-white">Book Now</a></div>
+        <p class="card-price">$ 4200</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Travel memories -->
+  <section class="memories" id="memories">
+    <h2 class="section-title" data-reveal>Travel Memories</h2>
+    <div class="mem-grid container">
+      <article class="frame mem mem-paris" data-reveal>
+        <div class="frame-pic"><img src="assets/img/mem-paris.jpg" alt="Eiffel Tower"></div>
+        <h3>Paris</h3><ul><li>3 trips</li><li>60 travelers</li></ul>
+      </article>
+      <article class="frame mem mem-usa" data-reveal>
+        <div class="frame-pic"><img src="assets/img/mem-usa.jpg" alt="New York skyline"></div>
+        <h3>USA</h3><ul><li>2 trips</li><li>45 travelers</li></ul>
+      </article>
+      <article class="frame mem mem-japan" data-reveal>
+        <div class="frame-pic"><img src="assets/img/mem-japan.jpg" alt="Pagoda and Mount Fuji"></div>
+        <h3>Japan</h3><ul><li>6 trips</li><li>100 travelers</li></ul>
+      </article>
+      <article class="frame mem mem-belarus" data-reveal>
+        <div class="frame-pic"><img src="assets/img/mem-belarus.jpg" alt="Red brick church"></div>
+        <h3>Belarus</h3><ul><li>2 trips</li><li>70 travelers</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews">
+    <h2 class="section-title" data-reveal>Our Happy Clients</h2>
+    <div class="rev" data-reveal>
+      <div class="rev-track">
+        <!-- ring order: the next arrow brings the right neighbour to the centre -->
+        <figure class="person" data-name="Arigbi"><blockquote>Great customer support! I had a problem with my flight and I needed to speak to a customer service representative. The travel agency's customer service was amazing! The representative was very helpful and she was able to resolve my issue quickly.</blockquote><img src="assets/img/rev-arigbi.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Vanya"><blockquote>Easy to use website! I was looking for a travel agency that had a user-friendly website. The travel agency's website was easy to navigate and I was able to book my trip in just a few minutes.</blockquote><img src="assets/img/rev-vanya.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Ksenya"><blockquote>Great selection of destinations! I was looking for a travel agency that could help me plan a trip to a destination that was off the beaten path. The travel agency was amazing! They had a great selection of destinations that I had never even heard of before.</blockquote><img src="assets/img/rev-ksenya.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Chan"><blockquote>Personalized service! I was planning a trip to Japan for my honeymoon and I wanted to work with a travel agent who could help me plan a truly unique and memorable experience. They listened to my needs and they were able to create a custom itinerary that was perfect for us.</blockquote><img src="assets/img/rev-chan.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Dmitry"><blockquote>Affordable and reliable! I was looking for a budget-friendly vacation and I found a great deal through the travel agency. The agent I worked with was very helpful and she was able to find me a great flight and hotel at a price that fit my budget.</blockquote><img src="assets/img/rev-dmitry.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Alex"><blockquote>I had a wonderful time in China! The travel agency did a great job of planning my trip and making sure everything went smoothly. I would definitely recommend them to anyone planning a trip to China.</blockquote><img src="assets/img/rev-alex.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Alena"><blockquote>The travel agency was very helpful and knowledgeable. They answered all of my questions and made sure I had everything I needed for my trip. I would definitely use them again.</blockquote><img src="assets/img/rev-alena.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Viktoria"><blockquote>I had a great time on my trip! The travel agency did a great job of planning everything and making sure I had a smooth experience. I would definitely recommend them to anyone planning a trip.</blockquote><img src="assets/img/rev-viktoria.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Pavel"><blockquote>I was very happy with the service I received from the travel agency. They were very helpful and accommodating, and they made sure I had a great time on my trip. I would definitely use them again.</blockquote><img src="assets/img/rev-pavel.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Angel"><blockquote>Excellent service! I was looking for a last-minute trip to Europe and the agent at the travel agency was able to find me a great deal on a flight and hotel. She was so helpful and patient, and she really went above and beyond to make sure I had a great vacation.</blockquote><img src="assets/img/rev-angel.png" alt="" width="85" height="85"></figure>
+        <figure class="person" data-name="Tony"><blockquote>Great customer service! I had a wonderful experience working with the team at the travel agency. They were very helpful and patient, and they went above and beyond to make sure my trip was perfect.</blockquote><img src="assets/img/rev-tony.png" alt="" width="85" height="85"></figure>
+      </div>
+      <div class="rev-box" aria-hidden="true"></div>
+      <div class="rev-controls">
+        <button type="button" class="rev-prev" aria-label="Previous review"><img src="assets/icons/arrow-left.svg" alt="" width="17.5" height="13.5"></button>
+        <p class="rev-name" aria-live="polite">Alex</p>
+        <button type="button" class="rev-next" aria-label="Next review"><img src="assets/icons/arrow-left.svg" alt="" width="17.5" height="13.5"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <h2 data-reveal>Let Us Show You the World</h2>
+    <p data-reveal>We'll work with you to create a customized travel plan that fits your needs and budget. We'll also help you book your flights, hotels, and activities. And best of all, we'll give you a 10% discount on your first trip with us!</p>
+    <a href="mailto:hello@example.com" class="btn btn-white" data-reveal>Contact Us</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-boxes container">
+    <div class="fbox fbox-brand" data-reveal>
+      <h3>Turistoe</h3>
+      <p>We create unforgettable travel experiences that you will cherish all your life.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="40" height="40"><img class="hov" src="assets/icons/instagram-hover.svg" alt="" width="20" height="20"></a>
+        <a href="#" aria-label="Facebook"><img src="assets/icons/facebook.svg" alt="" width="40" height="40"><img class="hov" src="assets/icons/facebook-hover.svg" alt="" width="20" height="20"></a>
+        <a href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" alt="" width="40" height="40"><img class="hov" src="assets/icons/youtube-hover.svg" alt="" width="20" height="20"></a>
+        <a href="#" aria-label="Twitter"><img src="assets/icons/twitter.svg" alt="" width="40" height="40"><img class="hov" src="assets/icons/twitter-hover.svg" alt="" width="20" height="20"></a>
+      </div>
+    </div>
+    <div class="fbox fbox-form" data-reveal>
+      <h3>Take a trip with us</h3>
+      <p>Subscribe to be the first to know about our new trips and additional promotions</p>
+      <form class="subscribe">
+        <input type="email" name="email" placeholder="Enter your email address" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="fbox fbox-links" data-reveal>
+      <h3>About</h3>
+      <a href="#about">About Us</a><a href="#">Career</a><a href="#">News &amp; Article</a><a href="#">Partners</a>
+    </div>
+    <div class="fbox fbox-links" data-reveal>
+      <h3>Support</h3>
+      <a href="#contact">Contact</a><a href="#">FAQ</a><a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <p class="copyright">Copyright ©2023. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js" integrity="sha384-InMmvD3VoYcY7hGjSC80aLb2bNNE4CzpX+Eq6FVDlmB0IKgDvmfPw4UY8L/M++iG" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
