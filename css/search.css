@@ -1,0 +1,136 @@
+/* ---------- Search bar + Location / Date / Guest dropdowns (full-screen pages on phones) ---------- */
+.search {
+  position: absolute; z-index: 10; left: 50%; top: 581px;
+  width: 549px; height: 58px; margin-left: -274px;
+  background: #fff; border: 1px solid var(--blue); border-radius: 25px;
+}
+.search-field {
+  position: absolute; top: 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 20px; font-weight: 500; line-height: 24px; white-space: nowrap;
+}
+.search-field img { transition: transform .3s var(--ease); }
+.search-field[aria-expanded="true"] img { transform: rotate(180deg); }
+.f-location { left: 27px; }
+.f-date { left: 206px; }
+.f-guest { left: 342px; }
+.search-divider { position: absolute; top: 14px; width: 1px; height: 28px; border-radius: 10px; background: var(--blue-30); }
+.d-1 { left: 169px; }
+.d-2 { left: 308px; }
+.search-btn {
+  position: absolute; left: 495px; top: 4px;
+  width: 48px; height: 48px; border-radius: 100px; background: var(--blue);
+  display: grid; place-items: center;
+  transition: transform .25s var(--ease);
+}
+.search-btn:hover { transform: scale(1.08); }
+.panel-head, .search-text { display: none; }
+
+.panel {
+  position: absolute; top: 67px;
+  background: #fff; border: 1px solid var(--blue); border-radius: 20px;
+  transform-origin: top center;
+}
+.panel[hidden] { display: none; }
+
+/* location */
+.panel-location { left: 0; width: 170px; height: 176px; padding: 19px 0 0 19px; }
+.panel-location li {
+  list-style: none; height: 25px; line-height: 11px; font-size: 14px;
+  cursor: pointer; transition: color .2s, transform .2s var(--ease);
+}
+.panel-location li:hover, .panel-location li.is-selected { color: var(--blue); transform: translateX(4px); }
+.panel-location li.is-selected { font-weight: 600; }
+
+/* date: 5-week months match the Figma height (321px); 6-week months grow by one row */
+.panel-date { left: 87px; width: 308px; min-height: 321px; padding: 111px 0 26px; }
+.cal-head {
+  position: absolute; left: 0; top: 23px; width: 306px; padding: 0 23px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cal-month { font-size: 14px; font-weight: 600; letter-spacing: .14px; color: var(--blue); text-transform: capitalize; }
+.cal-nav { display: flex; gap: 24px; }
+.cal-next img { transform: rotate(180deg); }
+.cal-nav button:disabled { opacity: .3; cursor: default; }
+.cal-line { position: absolute; left: 27px; top: 59px; }
+.cal-week, .cal-days > div { width: 306px; padding: 0 23px; display: flex; justify-content: space-between; }
+.cal-week { position: absolute; left: 0; top: 75px; }
+.cal-week span { width: 32px; padding: 4px; text-align: center; font-size: 10px; font-weight: 500; color: #7e818c; text-transform: uppercase; }
+.cal-days > div + div { margin-top: 16px; }
+.cal-days button {
+  width: 24px; height: 24px; border-radius: 40px;
+  font-size: 14px; font-weight: 500; color: var(--blue);
+  transition: background-color .2s, color .2s;
+}
+.cal-days button:not(:disabled):hover { background: var(--blue-30); }
+.cal-days button.is-selected { background: var(--blue); color: #fdfdfd; }
+.cal-days button:disabled { color: #c4c7cf; cursor: default; }
+.cal-days .empty { width: 24px; }
+
+/* guests */
+.panel-guest { left: 309px; top: 68px; width: 239px; height: 113px; padding: 20px 20px 0 18px; }
+.guest-row { display: flex; justify-content: space-between; align-items: center; height: 27px; }
+.guest-row + .guest-row { margin-top: 15px; }
+.guest-name { display: block; font-size: 14px; line-height: 14px; }
+.guest-hint { display: block; margin-top: 4px; font-size: 12px; line-height: 9px; color: #999; }
+.counter { display: flex; align-items: center; gap: 6px; }
+.counter .minus { width: 14px; height: 14px; display: grid; place-items: center; }
+.counter .minus span { width: 14px; height: 2px; border-radius: 100px; background: #000; }
+.counter button:disabled { opacity: .25; cursor: default; }
+.counter output {
+  width: 27px; height: 23px; border: 1px solid var(--blue); border-radius: 5px;
+  display: grid; place-items: center; font-size: 14px;
+}
+
+@media (max-width: 1239px) {
+  .search { top: 540px; }
+}
+
+@media (max-width: 767px) {
+  /* vertical card */
+  .search {
+    left: 20px; right: 20px; top: 479px; width: auto; height: auto; margin: 0;
+    border: 0; border-radius: 20px; padding-bottom: 25px;
+    z-index: 30; /* above the menu, so its full-screen panels cover the logo and burger */
+  }
+  .search-field {
+    position: static; width: 100%; height: 66px; padding: 0 20px 0 18px;
+    justify-content: space-between; border-bottom: 1px solid var(--blue-30);
+  }
+  .search-divider, .search-btn img { display: none; }
+  .search-btn {
+    position: static; display: flex; justify-content: center; align-items: center;
+    width: calc(100% - 46px); height: 54px; margin: 25px 23px 0;
+    background: #fff; border: 1px solid var(--blue); border-radius: 25px;
+    color: var(--blue); font-size: 20px; font-weight: 500;
+    transition: background-color .3s var(--ease), color .3s var(--ease);
+  }
+  .search-btn:hover { transform: none; background: var(--blue); color: #fff; }
+  .search-text { display: inline; }
+
+  /* dropdowns become full-screen pages */
+  .panel {
+    position: fixed; inset: 0; z-index: 100;
+    width: auto; height: auto; min-height: 0;
+    padding: 145px 32px 40px; overflow-y: auto;
+    border: 0; border-radius: 0;
+  }
+  .panel-head {
+    display: flex; position: absolute; top: 57px; left: 30px; right: 34px; height: 48px;
+    align-items: center; justify-content: space-between;
+    font-size: 24px; font-weight: 700;
+  }
+  .panel-close { position: relative; width: 24px; height: 24px; }
+  .panel-close::before, .panel-close::after { background: #000; }
+  .panel-location { padding-left: 31px; }
+  .panel-location li { height: 31px; }
+  .cal-head, .cal-line, .cal-week { position: static; }
+  .cal-head { width: auto; padding: 0; }
+  .cal-line { width: 100%; height: 1px; margin-top: 15px; }
+  .cal-week { width: auto; margin: 16px -7px 0; padding: 0; }
+  .cal-days { margin-top: 16px; }
+  .cal-days > div { width: auto; padding: 0; }
+  .guest-row { height: 31px; }
+  .guest-row:first-of-type { margin-top: 6px; }
+  .guest-row + .guest-row { margin-top: 30px; }
+}

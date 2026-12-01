@@ -1,0 +1,47 @@
+/* ---------- Our Happy Clients: looping reviews carousel ---------- */
+.reviews { margin-top: 300px; }
+.reviews h2 { margin-top: -6.5px; }
+.rev { position: relative; height: 394px; margin-top: 73.5px; overflow: hidden; }
+.rev-track { position: absolute; left: calc(50% - 10px); top: 20px; height: 306px; }
+.person { position: absolute; left: -163px; top: 0; width: 326px; height: 306px; }
+.person blockquote {
+  position: relative; height: 185px; padding: 25px 20px 0;
+  background: var(--bubble); border-radius: 12px;
+  font-size: 14px; line-height: normal;
+}
+.person blockquote::after {
+  content: ""; position: absolute; left: 50%; top: 174px; width: 31px; height: 27px; margin-left: -15px;
+  background: url("../assets/icons/bubble-tail.svg") no-repeat center / 100% 100%;
+  transform: rotate(180deg);
+}
+.person img { position: absolute; left: 50%; top: 221px; margin-left: -42px; width: 85px; height: 85px; }
+.rev-box {
+  position: absolute; left: calc(50% - 193px); top: 0;
+  width: 366px; height: 346px; border: 1px solid var(--blue); border-radius: 20px; pointer-events: none;
+}
+.rev-controls {
+  position: absolute; left: calc(50% - 193px); top: 362px; width: 366px; height: 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.rev-controls button { padding: 6px 0; transition: transform .2s var(--ease); }
+.rev-prev:hover { transform: translateX(-4px); }
+.rev-next:hover { transform: translateX(4px); }
+.rev-next img { transform: scaleX(-1); }
+.rev-name { font-size: 32px; font-weight: 600; line-height: 32px; margin-right: 20px; }
+
+@media (max-width: 1239px) {
+  .reviews { margin-top: 150px; }
+  .reviews h2 { margin-top: 0; }
+  .rev { margin-top: 60px; }
+}
+
+@media (max-width: 767px) {
+  .rev-track { left: 50%; }
+  .rev-box, .rev-controls { left: calc(50% - 183px); }
+}
+
+/* very narrow phones: shrink the reviews block so its frame stays on screen */
+@media (max-width: 392px) {
+  /* `scale` (not `transform`) so the reveal animation's translate does not override it */
+  .rev { scale: .9; transform-origin: top center; margin-bottom: -39px; }
+}

@@ -47,11 +47,31 @@ python -m http.server 8000
 
 ```
 index.html
-css/style.css
-js/main.js
-assets/img/     photos from the design
-assets/icons/   SVG icons from the design
+css/
+  base.css        colours, reset, buttons, framed pictures
+  menu.css        logo, nav pill, phone burger menu
+  hero.css        hero photo and title
+  search.css      search bar, Location / Date / Guest dropdowns
+  about.css       "Best Way to Travel"
+  trip.css        trip cards carousel
+  memories.css    "Travel Memories" grid
+  reviews.css     "Our Happy Clients" carousel
+  cta.css         "Let Us Show You the World" banner
+  footer.css      footer
+js/
+  core.js         shared helpers (window.App), loaded first
+  animations.js   hero intro, parallax, reveal on scroll
+  menu.js         nav pill, active section, phone menu
+  search.js       dropdowns, calendar, guests, search button
+  trips.js        drag the trip cards with the mouse
+  reviews.js      reviews carousel
+  footer.js       subscribe form
+assets/img/       photos from the design
+assets/icons/     SVG icons from the design
 ```
+
+Each CSS file has the desktop styles first, then its tablet (max 1239px) and phone (max 767px) overrides.
+The scripts are plain `<script>` files rather than ES modules, so `index.html` also works when opened straight from disk.
 
 ## Credits
 

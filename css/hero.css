@@ -1,0 +1,23 @@
+/* ---------- Hero: background photo + title ---------- */
+/* only the photo is clipped, so the search dropdowns can hang below the hero */
+.hero { position: relative; height: 982px; }
+.hero-clip { position: absolute; inset: 0; overflow: hidden; }
+.hero-bg {
+  position: absolute; inset: -6px 0 0;
+  background: linear-gradient(to bottom, var(--blue) 3.958%, rgba(0, 60, 130, 0)), url("../assets/img/hero.jpg") center 46% / cover no-repeat;
+}
+.hero-title {
+  position: absolute; left: 50%; top: 229px; width: 1160px; margin-left: -580px;
+  font-size: 128px; font-weight: 700; line-height: 1; text-align: center; color: #fff;
+}
+.hero-title .word { display: inline-block; }
+
+@media (max-width: 1239px) {
+  .hero { height: 860px; }
+  .hero-title { left: 32px; right: 32px; width: auto; margin-left: 0; top: 230px; font-size: clamp(64px, 10vw, 112px); }
+}
+
+@media (max-width: 767px) {
+  .hero { height: 861px; }
+  .hero-title { left: 0; right: 0; top: 198px; font-size: clamp(40px, 16.2vw, 64px); line-height: 1.05; }
+}

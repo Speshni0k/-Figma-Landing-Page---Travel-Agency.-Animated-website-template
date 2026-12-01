@@ -1,0 +1,35 @@
+/* ---------- Travel Memories grid ---------- */
+.memories { margin-top: 300px; }
+.memories h2 { margin-top: -7px; }
+.mem-grid {
+  margin-top: 73px; left: -1px;
+  display: grid; grid-template-columns: 367px 367px 367px; grid-template-rows: 367px 367px;
+  column-gap: 29.5px; row-gap: 30px;
+}
+.mem { color: #fff; }
+.mem-paris { grid-row: span 2; }
+.mem-usa { grid-column: span 2; }
+.mem-paris .frame-pic::after { background: linear-gradient(to bottom, rgba(0,0,0,0) 23.437%, rgba(0,0,0,.5) 87.5%); }
+.mem-usa .frame-pic::after { background: linear-gradient(to bottom, rgba(0,0,0,0) 48.229%, rgba(0,0,0,.5) 90.937%); }
+.mem-japan .frame-pic::after { background: linear-gradient(to bottom, rgba(0,0,0,0) 66.146%, rgba(0,0,0,.5) 95.313%); }
+.mem-belarus .frame-pic::after { background: linear-gradient(to bottom, rgba(0,0,0,0) 58.854%, rgba(0,0,0,.5) 84.375%); }
+.mem h3 { position: absolute; z-index: 1; left: 39px; bottom: 98px; font-size: 32px; font-weight: 500; line-height: 32px; }
+.mem ul { position: absolute; z-index: 1; left: 39px; bottom: 58px; list-style: disc inside; font-size: 14px; line-height: 17px; }
+.mem li::marker { font-size: 12px; }
+
+@media (max-width: 1239px) {
+  .memories { margin-top: 150px; }
+  .memories h2 { margin-top: 0; }
+  .mem-grid { left: 0; margin-top: 60px; grid-template-columns: 1fr 1fr; grid-template-rows: 327px 327px 327px; gap: 30px; }
+  .mem-usa { grid-column: auto; }
+  .mem-belarus { grid-column: span 2; }
+}
+
+@media (max-width: 767px) {
+  .mem-grid { margin-top: 60px; grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: 327px; }
+  .mem-paris, .mem-belarus { grid-row: auto; grid-column: auto; }
+  .mem { border: 0; }
+  .mem .frame-pic { inset: 0; }
+  .mem h3 { left: 33px; bottom: 76px; }
+  .mem ul { left: 33px; bottom: 34px; }
+}

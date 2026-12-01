@@ -1,0 +1,40 @@
+/* ---------- About: text, stats, contact button, video preview ---------- */
+.about { height: 521px; margin-top: 298px; }
+.about-text { position: absolute; inset: 0 auto 0 0; width: 566px; }
+.about h2 { position: absolute; left: -3px; top: -6px; white-space: nowrap; }
+.about-copy { position: absolute; left: 0; top: 188.5px; width: 466px; translate: 0 -50%; }
+.about-copy p + p { margin-top: 17px; }
+.stats { position: absolute; left: -2px; top: 335.5px; translate: 0 -50%; height: 58px; width: 300px; }
+.stats p { position: absolute; top: 0; font-size: 24px; font-weight: 500; }
+.stats p + p { left: 187px; }
+.about .btn { position: absolute; left: 0; top: 467px; }
+.video { position: absolute; left: 694px; top: 0; width: 466px; height: 521px; }
+.video .frame-pic::after { background: rgba(0, 60, 130, .5); opacity: 0; transition: opacity .5s var(--ease); }
+.video:hover .frame-pic::after { opacity: 1; }
+.video .play {
+  position: absolute; z-index: 1; left: 50%; top: 50%; margin: -24.5px 0 0 -24px;
+  opacity: 0; transform: scale(.6); transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.video:hover .play { opacity: 1; transform: none; }
+
+@media (max-width: 1239px) {
+  /* absolute desktop positions become normal flow */
+  .about, .about-text, .about h2, .about-copy, .stats, .stats p, .about .btn, .video { position: static; translate: none; }
+  .about { height: auto; margin-top: 150px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .about-text { width: auto; display: flex; flex-direction: column; align-items: center; }
+  .about h2 { white-space: normal; }
+  .about-copy { width: auto; max-width: 600px; margin-top: 50px; }
+  .stats { width: auto; height: auto; margin-top: 40px; display: flex; gap: 90px; }
+  .about .btn { margin-top: 60px; }
+  .video { width: 100%; max-width: 466px; height: 521px; margin-top: 60px; }
+}
+
+@media (max-width: 767px) {
+  .about { margin-top: 100px; }
+  .about-copy { margin: 37px 10px 0; }
+  .stats p { font-size: 20px; }
+  .about .btn { margin-top: 80px; }
+  .video { height: 398px; margin-top: 80px; border: 0; }
+  .video .frame-pic { inset: 0; }
+  .video .play { opacity: 1; transform: none; }
+}

@@ -1,0 +1,20 @@
+/* ---------- "Let Us Show You the World" banner ---------- */
+.cta {
+  position: relative; height: 438px; margin-top: 296px; overflow: hidden;
+  text-align: center; color: #fff;
+  background: linear-gradient(to bottom, rgba(0,60,130,0), rgba(0,60,130,.8)), url("../assets/img/cta.jpg") center 50% / cover no-repeat;
+}
+.cta h2 { position: absolute; left: 0; right: 0; top: 93.5px; }
+.cta p { position: absolute; left: 50%; top: 197.5px; width: 565px; margin-left: -282px; translate: 0 -50%; }
+.cta .btn { position: absolute; left: 50%; top: 280px; translate: -50% 0; }
+
+@media (max-width: 1239px) {
+  .cta h2, .cta p, .cta .btn { position: static; translate: none; }
+  .cta { height: auto; margin-top: 150px; padding: 100px 32px; }
+  .cta p { width: auto; max-width: 565px; margin: 40px auto 0; }
+  .cta .btn { margin-top: 50px; }
+}
+
+@media (max-width: 767px) {
+  .cta { padding: 100px 20px; }
+}

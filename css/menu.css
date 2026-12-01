@@ -1,0 +1,66 @@
+/* ---------- Menu: logo + pill nav; on phones a burger opening a full-screen menu ---------- */
+.menu {
+  position: absolute; z-index: 20; top: 40px; left: 50%;
+  width: 1162px; height: 43px; margin-left: -581px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-size: 24px; font-weight: 700; color: #fff; }
+.nav {
+  position: relative; display: flex;
+  width: 391px; height: 43px;
+  border: 1px solid #fff; border-radius: 20px;
+}
+.nav a {
+  position: relative; z-index: 1;
+  height: 43px; margin-top: -1px; padding-left: 30px;
+  display: flex; align-items: center;
+  color: #fff; font-size: 14px;
+  transition: color .3s var(--ease);
+}
+.nav a:first-of-type { margin-left: -1px; }
+.nav a:nth-of-type(1) { width: 100px; }
+.nav a:nth-of-type(2) { width: 86px; }
+.nav a:nth-of-type(3) { width: 90px; }
+.nav a:nth-of-type(4) { width: 115px; }
+.nav a.is-active { color: var(--blue); }
+.nav-pill {
+  position: absolute; top: -1px; left: 0; height: 43px; width: 0;
+  background: #fff; border-radius: 20px; opacity: 0;
+}
+.burger, .nav-close { display: none; }
+
+@media (max-width: 1239px) {
+  .menu { left: 32px; right: 32px; width: auto; margin-left: 0; }
+}
+
+@media (max-width: 767px) {
+  .menu { top: 60px; left: 19px; right: 20px; height: 48px; }
+  .burger {
+    display: grid; place-items: center; width: 48px; height: 48px;
+    border: 1px solid #fff; border-radius: 50%;
+  }
+  .burger span, .burger span::before, .burger span::after {
+    display: block; width: 20px; height: 2px; border-radius: 2px; background: #fff; content: "";
+  }
+  .burger span { position: relative; }
+  .burger span::before { position: absolute; top: -6px; }
+  .burger span::after { position: absolute; top: 6px; }
+  .nav { display: none; }
+  .nav.is-open {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    width: auto; height: auto; padding-top: 145px;
+    background: #fff; border: 0; border-radius: 0;
+  }
+  .nav.is-open a {
+    width: 229px !important; height: 54px; margin: 0; padding: 0; justify-content: center;
+    border: 1px solid var(--blue); border-radius: 25px; color: var(--blue); font-size: 16px;
+    transition: background-color .3s var(--ease), color .3s var(--ease);
+  }
+  .nav.is-open a.is-active, .nav.is-open a:hover { background: var(--blue); color: #fff; }
+  .nav-pill { display: none; }
+  .round-close {
+    display: block; position: absolute; top: 57px; right: 20px; width: 48px; height: 48px;
+    border: 1px solid var(--blue); border-radius: 50%;
+  }
+}

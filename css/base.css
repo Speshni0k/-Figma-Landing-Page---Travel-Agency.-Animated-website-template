@@ -1,0 +1,82 @@
+/* Shared tokens, reset and components.
+   Layout follows the Figma frame "desktop" (1600px wide, content column 1160px).
+   Every section file holds its desktop rules first, then tablet (max 1239px) and phone (max 767px) overrides. */
+:root {
+  --blue: #003c82;
+  --blue-30: rgba(0, 60, 130, .3);
+  --bubble: #ecf5ff;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  color: #000;
+  background: #fff;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; padding: 0; }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #4d9bff; outline-offset: 3px; }
+
+.container { position: relative; width: 1160px; margin: 0 auto; }
+h2 { font-size: 48px; font-weight: 600; line-height: 1; }
+.section-title { text-align: center; }
+.no-scroll { overflow: hidden; }
+
+/* hide reveal targets only once JS confirmed animations will run */
+.js-anim [data-reveal],
+.js-anim [data-anim],
+.js-anim .hero-title { opacity: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 15px 40px;
+  border: 1px solid; border-radius: 25px;
+  font-size: 20px; font-weight: 500; line-height: 22px;
+  white-space: nowrap;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.btn-blue { color: var(--blue); border-color: var(--blue); }
+.btn-blue:hover { background: var(--blue); color: #fff; }
+.btn-white { color: #fff; border-color: #fff; }
+.btn-white:hover { background: #fff; color: #000; }
+
+/* ---------- Framed picture (trip cards, memories, video) ---------- */
+.frame { position: relative; overflow: hidden; border: 1px solid var(--blue); border-radius: 20px; }
+.frame-pic {
+  position: absolute; inset: 19px; overflow: hidden; border-radius: 20px;
+  transition: inset .5s var(--ease);
+}
+.frame-pic img:first-child { width: 100%; height: 100%; object-fit: cover; }
+.frame-pic::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.frame:hover .frame-pic { inset: 0; }
+
+@media (max-width: 1239px) {
+  .container { width: auto; margin: 0 32px; }
+  h2 { font-size: 40px; }
+}
+
+@media (max-width: 767px) {
+  .container { margin: 0 20px; }
+  h2 { font-size: 32px; }
+
+  /* the × on the phone menu and on the search pages */
+  .round-close::before, .round-close::after, .panel-close::before, .panel-close::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; margin: -1px 0 0 -8px;
+    border-radius: 2px; background: var(--blue); transform: rotate(45deg);
+  }
+  .round-close::after, .panel-close::after { transform: rotate(-45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
