@@ -49,19 +49,17 @@ if (motion) {
     .add('.search', { opacity: [0, 1], y: [30, 0], duration: 900 }, 1000);
 
   // gentle parallax on the hero photo
+  const heroBg = $('.hero-bg');
   addEventListener('scroll', () => {
-    const y = Math.min(scrollY, 982);
-    $('.hero-bg').style.translate = `0 ${y * 0.3}px`;
+    heroBg.style.translate = `0 ${Math.min(scrollY, 982) * 0.3}px`;
   }, { passive: true });
 }
 
 /* ---------------- Reveal on scroll ---------------- */
 function countUp(el) {
-  const end = Number(el.dataset.count);
-  if (!motion) return;
   const obj = { v: 0 };
   A.animate(obj, {
-    v: end, duration: 1800, ease: 'outExpo',
+    v: Number(el.dataset.count), duration: 1800, ease: 'outExpo',
     onUpdate: () => { el.textContent = Math.round(obj.v); },
   });
 }
@@ -275,10 +273,6 @@ $$('.guest-row', search).forEach((row) => {
   $('.minus', row).addEventListener('click', () => change(-1));
   $('.plus', row).addEventListener('click', () => change(1));
 });
-$$('.guest-row', search).forEach((row) => {
-  const key = row.dataset.guest;
-  $('.minus', row).disabled = state[key] <= limits[key][0];
-});
 
 // search: jump to the matching trip card
 search.addEventListener('submit', (e) => {
@@ -335,14 +329,9 @@ function layoutReviews(animated) {
     const off = offsetOf(i);
     const prev = Number(p.dataset.off ?? off);
     p.dataset.off = off;
-    const x = off * PITCH;
     // an item wrapping from one end to the other jumps instantly, off screen
-    if (!animated || Math.abs(off - prev) > 1) {
-      p.style.transform = `translateX(${x}px)`;
-      if (motion) A.set(p, { x });
-    } else {
-      tween(p, { x, duration: 700, ease: 'outExpo' });
-    }
+    const jump = !animated || Math.abs(off - prev) > 1;
+    tween(p, { x: off * PITCH, duration: jump ? 0 : 700, ease: 'outExpo' });
   });
 }
 function go(step) {

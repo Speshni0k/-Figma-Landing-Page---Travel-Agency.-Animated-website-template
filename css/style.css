@@ -172,11 +172,6 @@ h2 { font-size: 48px; font-weight: 600; line-height: 1; }
   display: grid; place-items: center; font-size: 14px;
 }
 
-.search-note {
-  position: absolute; left: 0; right: 0; top: 74px;
-  text-align: center; color: #fff; font-size: 14px; font-weight: 500;
-}
-
 /* ---------- Framed picture (cards, memories, video) ---------- */
 .frame { position: relative; overflow: hidden; border: 1px solid var(--blue); border-radius: 20px; }
 .frame-pic {
@@ -198,7 +193,6 @@ h2 { font-size: 48px; font-weight: 600; line-height: 1; }
 .stats p + p { left: 187px; }
 .about .btn { position: absolute; left: 0; top: 467px; }
 .video { position: absolute; left: 694px; top: 0; width: 466px; height: 521px; }
-.video .frame-pic { inset: 19px; }
 .video .frame-pic::after { background: rgba(0, 60, 130, .5); opacity: 0; transition: opacity .5s var(--ease); }
 .video:hover .frame-pic::after { opacity: 1; }
 .video .play {
@@ -475,7 +469,7 @@ h2 { font-size: 48px; font-weight: 600; line-height: 1; }
   .search-text { display: inline; }
 
   /* dropdowns become full-screen pages */
-  .panel, .panel-date, .panel-guest {
+  .panel {
     position: fixed; inset: 0; z-index: 100;
     width: auto; height: auto; min-height: 0;
     padding: 145px 32px 40px; overflow-y: auto;
